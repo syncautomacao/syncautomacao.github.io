@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Projetos Sync</title>
+<link rel="icon" href="icone-s.ico?v=1.22" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icone-s-32.png?v=1.22">
+<!-- app no celular (PWA): ícone com o logo inteiro, abre sem a barra do navegador -->
+<link rel="apple-touch-icon" href="icone-app-180.png?v=1.22">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f2f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111511" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Projetos Sync">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Casca do Projetos Sync: só login e carregador. Este <style> continua na página depois que o sistema entra,
+   por isso fora dos tokens e do body tudo fica preso dentro de #casca (que some quando o sistema entra). */
+:root {
+  --bg: #f2f4ef;
+  --surface: #ffffff;
+  --fg: #1b221c;
+  --muted: #5b665c;
+  --line: #d6ddd3;
+  --accent: #2e6a39;
+  --accent-fg: #ffffff;
+  --warn: #8a5a00;
+  --warn-bg: #f8ecd2;
+  --ok: #2e6a39;
+  --ok-bg: #e1eee1;
+  --idle-bg: #eceff0;
+  --danger: #b3261e;
+  --sombra: rgba(24, 38, 27, .22);
+  --p0: #a3201a; --p0-bg: #fbe1de;
+  --p1: #9a4d00; --p1-bg: #fbe8d2;
+  --p2: #2f5675; --p2-bg: #e2eaf2;
+  --p3: #5b665c; --p3-bg: #eceff0;
+  --e0: #1f6fb2; --e1: #b0471f; --e2: #6b4fa8; --e3: #0f8a7e; --e4: #a87a00; --e5: #a23a6e; --e6: #3f7d20; --e7: #56677a;
+  --e8: #c0392b; --e9: #3f46b5; --e10: #8a5a2b; --e11: #7d8a12; --e12: #0e7fa3; --e13: #8e2fa3; --e14: #12805a; --e15: #2a2f2b;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111511; --surface: #1a201b; --fg: #e4e9e2; --muted: #98a399; --line: #2b342c;
+    --accent: #7dbf89; --accent-fg: #0d1a10; --warn: #e6b65c; --warn-bg: #3a2d12;
+    --ok: #7dbf89; --ok-bg: #1d3121; --idle-bg: #242b25; --danger: #f08a82; --sombra: rgba(0, 0, 0, .55);
+    --p0: #ff9a92; --p0-bg: #421b18; --p1: #f2a865; --p1-bg: #3b2714; --p2: #9fc0dd; --p2-bg: #1d2a37; --p3: #98a399; --p3-bg: #242b25;
+    --e0: #6fb0e8; --e1: #f08d63; --e2: #b39ae6; --e3: #4fc9bb; --e4: #e3b94c; --e5: #e383b3; --e6: #8fd16a; --e7: #a3b3c4;
+    --e8: #f26b6b; --e9: #8a8ff0; --e10: #c79a6b; --e11: #c8dc5a; --e12: #5fd4f0; --e13: #d77ae8; --e14: #3fbf86; --e15: #e8ece6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111511; --surface: #1a201b; --fg: #e4e9e2; --muted: #98a399; --line: #2b342c;
+  --accent: #7dbf89; --accent-fg: #0d1a10; --warn: #e6b65c; --warn-bg: #3a2d12;
+  --ok: #7dbf89; --ok-bg: #1d3121; --idle-bg: #242b25; --danger: #f08a82; --sombra: rgba(0, 0, 0, .55);
+  --p0: #ff9a92; --p0-bg: #421b18; --p1: #f2a865; --p1-bg: #3b2714; --p2: #9fc0dd; --p2-bg: #1d2a37; --p3: #98a399; --p3-bg: #242b25;
+  --e0: #6fb0e8; --e1: #f08d63; --e2: #b39ae6; --e3: #4fc9bb; --e4: #e3b94c; --e5: #e383b3; --e6: #8fd16a; --e7: #a3b3c4;
+  --e8: #f26b6b; --e9: #8a8ff0; --e10: #c79a6b; --e11: #c8dc5a; --e12: #5fd4f0; --e13: #d77ae8; --e14: #3fbf86; --e15: #e8ece6;
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+
+/* ---- casca (tudo abaixo vale só dentro de #casca) ---- */
+#casca {
+  min-height: calc(100vh - 16px); min-height: calc(100dvh - 16px);
+  display: grid; grid-template-rows: auto 1fr; gap: 8px; padding: 8px; box-sizing: border-box;
+}
+#casca [hidden] { display: none !important; }
+#casca :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#casca button, #casca input { font: inherit; }
+#casca button { cursor: pointer; }
+#casca code { font-size: .9em; background: var(--idle-bg); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+
+.c-topo { display: flex; justify-content: flex-end; }
+.c-tema { display: inline-flex; align-items: center; justify-content: center; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.c-tema:hover { color: var(--fg); border-color: var(--muted); }
+.c-tema svg { width: 18px; height: 18px; }
+
+.c-meio { display: grid; place-items: center; padding-bottom: 6vh; min-width: 0; }
+.c-cartao {
+  width: 100%; max-width: 380px; box-sizing: border-box; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 24px 20px 22px; display: grid; gap: 18px;
+  box-shadow: 0 14px 32px -20px var(--sombra);
+}
+.c-marca { font-family: var(--font-display); font-weight: 700; font-size: 2.1rem; line-height: 1.05; margin: 0; letter-spacing: .01em; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
+.c-logo { height: 44px; width: auto; display: block; }
+.c-marca .logo-escuro { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .c-marca .logo-claro { display: none; } :root:not([data-theme="light"]) .c-marca .logo-escuro { display: block; } }
+:root[data-theme="dark"] .c-marca .logo-claro { display: none; }
+:root[data-theme="dark"] .c-marca .logo-escuro { display: block; }
+.c-tela { display: grid; gap: 12px; margin: 0; min-width: 0; }
+.c-campos { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
+.c-tit { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.15; }
+.c-texto { margin: 0; }
+.c-dica { margin: 0; color: var(--muted); font-size: .9rem; }
+.c-passos { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.c-passos li::marker { color: var(--muted); font-weight: 600; }
+
+.c-fld { display: grid; gap: 3px; font-size: .82rem; color: var(--muted); }
+.c-fld > span { letter-spacing: .02em; }
+.c-fld input {
+  font-size: 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 9px 10px; width: 100%; box-sizing: border-box; min-width: 0;
+}
+.c-fld input:focus { border-color: var(--muted); }
+/* olhinho para mostrar/esconder a senha */
+.c-senha { position: relative; display: block; }
+.c-senha input { padding-right: 44px; }
+.c-olho { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: inline-flex; background: transparent; border: 0; border-radius: 6px; padding: 6px; color: var(--muted); cursor: pointer; }
+.c-olho:hover { color: var(--fg); }
+.c-olho svg { width: 20px; height: 20px; }
+/* número da versão (o mesmo do sistema) */
+.c-versao { margin: 12px 0 0; text-align: center; color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+/* aviso de versão nova (o <style> da casca continua na página depois que o sistema entra) */
+.c-nova-versao { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: calc(100vw - 32px); padding: 10px 14px;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); font-size: .92rem; }
+.c-nova-versao button { font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 8px; padding: 6px 12px; background: var(--accent); color: var(--accent-fg, #fff); }
+/* convite para instalar o app no celular (também fica na página depois que o sistema entra) */
+.c-instalar { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 59;
+  width: min(440px, calc(100vw - 32px)); box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; align-items: center;
+  padding: 12px 14px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  font-family: var(--font-body); font-size: .92rem; line-height: 1.35; }
+.c-instalar img { width: 44px; height: 44px; border-radius: 10px; display: block; border: 1px solid var(--line); }
+.c-instalar p { margin: 0; min-width: 0; }
+.c-instalar strong { display: block; font-weight: 600; margin-bottom: 2px; }
+.c-instalar span { color: var(--muted); }
+.c-instalar b { color: var(--fg); font-weight: 600; }
+.c-instalar svg { width: 1.15em; height: 1.15em; vertical-align: -.22em; color: var(--fg); }
+.c-inst-botoes { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; }
+.c-inst-botoes button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px; padding: 7px 14px; }
+.c-inst-sim { border: 0; background: var(--accent); color: var(--accent-fg, #fff); }
+.c-inst-nao { border: 1px solid var(--line); background: transparent; color: var(--fg); }
+
+.c-btn { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 6px; padding: 9px 16px; font-weight: 600; }
+.c-btn-sec { background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; }
+.c-btn-sec:hover { border-color: var(--muted); }
+.c-largo { width: 100%; }
+#casca button:disabled { opacity: .6; cursor: progress; }
+.c-botoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.c-msg { margin: 0; color: var(--danger); font-weight: 600; font-size: .92rem; }
+.c-msg.info { color: var(--muted); font-weight: 500; }
+.c-msg:empty { display: none; }
+
+.c-carregando { display: flex; align-items: center; gap: 10px; color: var(--muted); margin: 0; padding: 6px 0; }
+.c-roda { width: 18px; height: 18px; flex: none; box-sizing: border-box; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .c-roda { animation: c-gira .8s linear infinite; }
+  .c-btn, .c-btn-sec, .c-tema { transition: background .15s, border-color .15s; }
+}
+@keyframes c-gira { to { transform: rotate(360deg); } }
+</style>
+<script src="config.js?v=1.22"></script>
+<script>
+/* aplica o tema guardado antes de desenhar, para não piscar */
+try { var t = localStorage.getItem("projetos-tema"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+</head>
+<body>
+<div id="casca">
+  <div class="c-topo">
+    <button type="button" class="c-tema" id="casca-tema"></button>
+  </div>
+  <div class="c-meio">
+    <main class="c-cartao">
+      <h1 class="c-marca"><span>Projetos</span><img class="c-logo logo-claro" src="logo-sync.png?v=1.14" alt="Sync" width="277" height="128"><img class="c-logo logo-escuro" src="logo-sync-escuro.png?v=1.14" alt="Sync" width="277" height="128"></h1>
+
+      <!-- sem URL no config.js -->
+      <section class="c-tela" id="tela-config" hidden>
+        <h2 class="c-tit">Falta configurar</h2>
+        <ol class="c-passos">
+          <li>No GitHub, abra o arquivo <code>config.js</code> e clique no lápis (Edit this file).</li>
+          <li>Cole entre as aspas a URL do Apps Script, a que termina em <code>/exec</code>.</li>
+          <li>Clique em Commit changes, espere 1 a 2 minutos e recarregue esta página.</li>
+        </ol>
+        <p class="c-msg" id="config-errada" hidden>O endereço atual parece errado (precisa começar com https://): <code id="config-atual"></code></p>
+      </section>
+
+      <!-- login -->
+      <form class="c-tela" id="tela-login" hidden novalidate>
+        <h2 class="c-tit">Entrar</h2>
+        <fieldset class="c-campos" id="login-campos">
+          <label class="c-fld"><span>E-mail</span>
+            <input type="email" id="login-email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required>
+          </label>
+          <label class="c-fld"><span>Senha</span>
+            <span class="c-senha"><input type="password" id="login-senha" name="senha" autocomplete="current-password" required><button type="button" class="c-olho" data-olho="login-senha" aria-label="Mostrar senha" aria-pressed="false"></button></span>
+          </label>
+          <p class="c-msg" id="login-msg" role="alert"></p>
+          <button type="submit" class="c-btn c-largo" id="login-btn">Entrar</button>
+        </fieldset>
+        <p class="c-dica">Esqueceu a senha? Peça ao administrador para resetar.</p>
+      </form>
+
+      <!-- primeiro acesso: troca da senha provisória -->
+      <form class="c-tela" id="tela-senha" hidden novalidate>
+        <h2 class="c-tit">Primeiro acesso</h2>
+        <p class="c-dica">Crie a sua senha. Mínimo de 8 caracteres.</p>
+        <fieldset class="c-campos" id="senha-campos">
+          <input type="email" id="senha-email" name="email" autocomplete="username" tabindex="-1" aria-hidden="true" hidden>
+          <input type="password" id="senha-atual" name="senha-atual" autocomplete="current-password" tabindex="-1" aria-hidden="true" hidden>
+          <label class="c-fld"><span>Senha nova</span>
+            <span class="c-senha"><input type="password" id="senha-nova" name="senha-nova" autocomplete="new-password" minlength="8" required><button type="button" class="c-olho" data-olho="senha-nova" aria-label="Mostrar senha" aria-pressed="false"></button></span>
+          </label>
+          <label class="c-fld"><span>Repita a senha nova</span>
+            <span class="c-senha"><input type="password" id="senha-repetir" name="senha-repetir" autocomplete="new-password" minlength="8" required><button type="button" class="c-olho" data-olho="senha-repetir" aria-label="Mostrar senha" aria-pressed="false"></button></span>
+          </label>
+          <p class="c-msg" id="senha-msg" role="alert"></p>
+          <div class="c-botoes">
+            <button type="submit" class="c-btn" id="senha-btn">Salvar e entrar</button>
+            <button type="button" class="c-btn-sec" id="senha-voltar">Voltar</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- buscando o sistema -->
+      <section class="c-tela" id="tela-carregando" hidden>
+        <p class="c-carregando" role="status"><span class="c-roda" aria-hidden="true"></span>Carregando…</p>
+      </section>
+
+      <!-- o sistema não veio -->
+      <section class="c-tela" id="tela-erro" hidden>
+        <h2 class="c-tit">Não deu para abrir</h2>
+        <p class="c-msg" id="erro-msg" role="alert"></p>
+        <div class="c-botoes">
+          <button type="button" class="c-btn" id="erro-tentar">Tentar de novo</button>
+          <button type="button" class="c-btn-sec" id="erro-sair">Sair</button>
+        </div>
+      </section>
+    </main>
+    <p class="c-versao">Projetos Sync · versão 1.22 · 13/10/2026</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const CHAVE_SESSAO = "ps-sessao";     // { token, usuario }
+  const CHAVE_TEMA = "projetos-tema";   // a mesma do sistema
+  const CHAVE_AVISO = "ps-aviso";       // recado para a tela de login depois de recarregar
+  const CHAVE_APP = "ps-app";           // o sistema guardado { hash, html }: abre na hora
+  const CHAVE_DADOS = "ps-dados";       // os últimos projetos vistos (quem grava é o sistema)
+  const CHAVE_RECARGA = "ps-recarregou"; // hash da versão nova que já fez esta aba recarregar (não entra em laço)
+  const MSG_REDE = "Sem conexão com o servidor. Tente de novo.";
+  const MSG_ESTRANHA = "O servidor respondeu algo inesperado. Confira a URL no config.js.";
+  const MSG_SESSAO = "Sua sessão terminou. Entre de novo.";
+
+  const cfg = window.PROJETOS_SYNC_CONFIG;
+  const apiUrl = cfg && typeof cfg.apiUrl === "string" ? cfg.apiUrl.trim() : "";
+  const urlOk = /^https:\/\/\S+$/.test(apiUrl);
+
+  const $ = (id) => document.getElementById(id);
+
+  // olhinho: mostra/esconde a senha do campo ao lado
+  const SVG_OLHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const SVG_OLHO_FECHADO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>';
+  document.querySelectorAll(".c-olho").forEach((b) => {
+    b.innerHTML = SVG_OLHO;
+    b.addEventListener("click", () => {
+      const inp = $(b.dataset.olho);
+      const mostrar = inp.type === "password";
+      inp.type = mostrar ? "text" : "password";
+      b.innerHTML = mostrar ? SVG_OLHO_FECHADO : SVG_OLHO;
+      b.setAttribute("aria-pressed", String(mostrar));
+      b.setAttribute("aria-label", mostrar ? "Esconder senha" : "Mostrar senha");
+      inp.focus();
+    });
+  });
+
+  let sessao = lerSessao(); // só fica guardada no navegador depois da troca de senha (se for o primeiro acesso)
+  let injetado = false;     // o sistema já está na página
+  let saindo = false;
+
+  // ---------- sessão guardada no navegador (pode falhar em janela anônima) ----------
+  function lerSessao() {
+    try {
+      const s = JSON.parse(localStorage.getItem(CHAVE_SESSAO) || "null");
+      if (s && typeof s.token === "string" && s.token && s.usuario && typeof s.usuario === "object") return s;
+    } catch (e) {}
+    return null;
+  }
+  function gravarSessao() {
+    if (!sessao) return;
+    try { localStorage.setItem(CHAVE_SESSAO, JSON.stringify(sessao)); } catch (e) {}
+  }
+  function limparSessao() {
+    sessao = null;
+    try { localStorage.removeItem(CHAVE_SESSAO); } catch (e) {}
+    limparGuardados();
+  }
+
+  // ---------- sistema e projetos guardados no navegador (só com sessão; Sair apaga) ----------
+  function lerApp() {
+    try {
+      const a = JSON.parse(localStorage.getItem(CHAVE_APP) || "null");
+      if (a && typeof a.hash === "string" && a.hash && typeof a.html === "string" && a.html.trim()) return a;
+    } catch (e) {}
+    return null;
+  }
+  // devolve se gravou mesmo (navegador cheio: apaga o velho, para não abrir uma versão antiga)
+  function gravarApp(hash, html) {
+    try {
+      localStorage.setItem(CHAVE_APP, JSON.stringify({ hash: hash, html: html }));
+      const a = lerApp();
+      if (a && a.hash === hash) return true;
+    } catch (e) {}
+    try { localStorage.removeItem(CHAVE_APP); } catch (e) {}
+    return false;
+  }
+  function limparGuardados() {
+    try { localStorage.removeItem(CHAVE_APP); localStorage.removeItem(CHAVE_DADOS); } catch (e) {}
+  }
+
+  // ---------- conversa com o servidor ----------
+  async function post(corpo) {
+    let r;
+    try {
+      r = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(corpo)
+      });
+    } catch (e) {
+      return { ok: false, erro: MSG_REDE, codigo: "rede" };
+    }
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    if (!j || typeof j !== "object" || typeof j.ok !== "boolean") {
+      return { ok: false, erro: MSG_ESTRANHA, codigo: "interno" };
+    }
+    return j;
+  }
+
+  async function api(acao, dados) {
+    const extra = dados && typeof dados === "object" ? dados : {};
+    const token = sessao ? sessao.token : "";
+    const resp = await post({ acao: acao, token: token, ...extra });
+    if (!resp.ok && (!sessao || sessao.token === token)) {
+      if (resp.codigo === "sessao") sessaoVencida();
+      // abrir o sistema e ver os projetos pedem o nível mínimo: "permissao" aqui = acesso bloqueado na planilha
+      else if (resp.codigo === "permissao" && (acao === "app" || acao === "carregar")) semAcesso();
+    }
+    return resp;
+  }
+
+  // a sessão vale, mas a pessoa não pode ver nada: apaga o guardado e volta para a tela de erro da casca
+  function semAcesso() {
+    limparGuardados();
+    if (injetado && !saindo) { saindo = true; location.reload(); }
+  }
+
+  function sessaoVencida() {
+    limparSessao();
+    if (injetado) {
+      // o sistema já está na página: recarregar limpa tudo e cai no login
+      if (saindo) return;
+      saindo = true;
+      try { sessionStorage.setItem(CHAVE_AVISO, MSG_SESSAO); } catch (e) {}
+      location.reload();
+    } else {
+      mostrarLogin(MSG_SESSAO);
+    }
+  }
+
+  async function sair() {
+    if (saindo) return;
+    saindo = true;
+    const token = sessao ? sessao.token : "";
+    limparSessao();
+    if (token) {
+      // avisa o servidor, mas não fica preso se ele demorar
+      await Promise.race([
+        post({ acao: "sair", token: token }),
+        new Promise((ok) => setTimeout(ok, 5000))
+      ]);
+    }
+    if (injetado) { location.reload(); return; }
+    saindo = false;
+    mostrarLogin();
+  }
+
+  // o que o sistema usa
+  window.PS = {
+    api: api,
+    get usuario() { return sessao ? sessao.usuario : null; },
+    set usuario(u) {
+      if (sessao && u && typeof u === "object") { sessao.usuario = u; gravarSessao(); }
+    },
+    sair: sair
+  };
+
+  // ---------- telas ----------
+  const TELAS = ["config", "login", "senha", "carregando", "erro"];
+  function mostrar(nome) {
+    for (const t of TELAS) {
+      const e = $("tela-" + t);
+      if (e) e.hidden = t !== nome;
+    }
+  }
+  function focar(id) {
+    const e = $(id);
+    if (!e) return;
+    try { if (matchMedia("(pointer: coarse)").matches && id.indexOf("login") === 0) return; } catch (x) {}
+    try { e.focus({ preventScroll: true }); } catch (x) { e.focus(); }
+  }
+  function msg(id, texto, info) {
+    const e = $(id);
+    if (!e) return;
+    e.textContent = texto || "";
+    e.classList.toggle("info", !!info);
+  }
+  function ocupado(form, sim, rotulo) {
+    $(form + "-campos").disabled = sim;
+    $(form + "-btn").textContent = rotulo;
+  }
+
+  function mostrarLogin(aviso) {
+    // limpa o que ficou da troca de senha
+    $("senha-atual").value = "";
+    $("senha-nova").value = "";
+    $("senha-repetir").value = "";
+    $("login-senha").value = "";
+    ocupado("login", false, "Entrar");
+    msg("login-msg", aviso || "", true);
+    mostrar("login");
+    focar($("login-email").value ? "login-senha" : "login-email");
+  }
+
+  function pedirSenhaNova(email, senhaAtual) {
+    $("senha-email").value = (sessao && sessao.usuario && sessao.usuario.email) || email;
+    $("senha-atual").value = senhaAtual;
+    $("senha-nova").value = "";
+    $("senha-repetir").value = "";
+    ocupado("senha", false, "Salvar e entrar");
+    msg("senha-msg", "");
+    mostrar("senha");
+    focar("senha-nova");
+  }
+
+  // ---------- login ----------
+  $("tela-login").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if ($("login-campos").disabled) return;
+    const email = $("login-email").value.trim();
+    const senha = $("login-senha").value;
+    if (!email || !senha) {
+      msg("login-msg", "Preencha o e-mail e a senha.");
+      focar(email ? "login-senha" : "login-email");
+      return;
+    }
+    msg("login-msg", "");
+    ocupado("login", true, "Entrando…");
+    const r = await post({ acao: "login", email: email, senha: senha });
+    ocupado("login", false, "Entrar");
+    if (!r.ok) {
+      msg("login-msg", r.erro || "Não deu para entrar.");
+      focar("login-senha");
+      return;
+    }
+    if (typeof r.token !== "string" || !r.token) {
+      msg("login-msg", MSG_ESTRANHA);
+      return;
+    }
+    sessao = { token: r.token, usuario: r.usuario && typeof r.usuario === "object" ? r.usuario : { email: email } };
+    $("login-senha").value = "";
+    if (sessao.usuario.trocarSenha) {
+      // só guarda no navegador depois de trocar a senha
+      pedirSenhaNova(email, senha);
+      return;
+    }
+    gravarSessao();
+    carregarSistema();
+  });
+
+  // ---------- primeiro acesso ----------
+  $("tela-senha").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if ($("senha-campos").disabled) return;
+    const atual = $("senha-atual").value;
+    const nova = $("senha-nova").value;
+    const repetir = $("senha-repetir").value;
+    if (nova.length < 8) {
+      msg("senha-msg", "A senha nova precisa ter pelo menos 8 caracteres.");
+      focar("senha-nova");
+      return;
+    }
+    if (nova !== repetir) {
+      msg("senha-msg", "As duas senhas não estão iguais.");
+      focar("senha-repetir");
+      return;
+    }
+    if (nova === atual) {
+      msg("senha-msg", "Use uma senha diferente da provisória.");
+      focar("senha-nova");
+      return;
+    }
+    msg("senha-msg", "");
+    ocupado("senha", true, "Salvando…");
+    const r = await api("trocarSenha", { senhaAtual: atual, senhaNova: nova });
+    ocupado("senha", false, "Salvar e entrar");
+    if (!sessao) return; // a sessão terminou: já voltou para o login
+    if (!r.ok) {
+      msg("senha-msg", r.erro || "Não deu para trocar a senha.");
+      return;
+    }
+    sessao.usuario = Object.assign({}, sessao.usuario, { trocarSenha: false });
+    gravarSessao();
+    $("senha-atual").value = "";
+    $("senha-nova").value = "";
+    $("senha-repetir").value = "";
+    carregarSistema();
+  });
+  $("senha-voltar").addEventListener("click", () => { sair(); });
+
+  // ---------- busca o sistema e coloca na página ----------
+  async function carregarSistema() {
+    // já tem o sistema guardado neste navegador: abre na hora e confere a versão em segundo plano
+    const guardado = lerApp();
+    if (guardado) {
+      injetar(guardado.html);
+      conferirVersao(guardado);
+      return;
+    }
+    mostrar("carregando");
+    // primeira vez neste navegador: o sistema e os projetos num pedido só
+    const r = await api("app", { comDados: true });
+    if (!sessao) return; // a sessão terminou: já voltou para o login
+    if (r.ok && typeof r.app === "string" && r.app.trim()) {
+      if (typeof r.hash === "string" && r.hash) gravarApp(r.hash, r.app);
+      if (r.dados && typeof r.dados === "object") window.PS.dadosIniciais = r.dados;
+      injetar(r.app);
+      return;
+    }
+    msg("erro-msg", r.ok ? "O servidor não mandou o sistema." : (r.erro || "Não deu para abrir o sistema."));
+    mostrar("erro");
+    focar("erro-tentar");
+  }
+  // publicaram uma versão nova: guarda e troca. Se a pessoa ainda não mexeu (acabou de abrir), recarrega já
+  // (uma vez só por versão nesta aba); senão aparece um aviso com o botão "Atualizar agora".
+  let abriuEm = 0, mexeu = false;
+  // impressão digital do sistema guardado, calculada aqui (igual à do servidor): cópia mexida ou estragada é trocada
+  async function hashDe(html) {
+    try {
+      const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(html));
+      return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, "0")).join("").slice(0, 32);
+    } catch (e) { return ""; }
+  }
+  async function conferirVersao(guardado) {
+    const hash = (await hashDe(guardado.html)) || guardado.hash;
+    const r = await api("app", { hash: hash });
+    if (!sessao || !r.ok || r.mesmo || typeof r.app !== "string" || !r.app.trim()) return;
+    // servidor sem hash (voltaram para uma versão de antes do sistema guardado): esquece o guardado
+    const semHash = typeof r.hash !== "string" || !r.hash;
+    if (semHash) { try { localStorage.removeItem(CHAVE_APP); } catch (e) {} }
+    else if (!gravarApp(r.hash, r.app)) { mostrarNovaVersao(); return; } // não coube: Atualizar busca do servidor
+    const marca = semHash ? "sem-hash" : r.hash;
+    let jaRecarregou = false;
+    try { jaRecarregou = sessionStorage.getItem(CHAVE_RECARGA) === marca; } catch (e) {}
+    if (!mexeu && !jaRecarregou && Date.now() - abriuEm < 15000) {
+      try { sessionStorage.setItem(CHAVE_RECARGA, marca); } catch (e) {}
+      location.reload();
+      return;
+    }
+    mostrarNovaVersao();
+  }
+  function mostrarNovaVersao() {
+    if ($("ps-nova-versao")) return;
+    esconderConvite(); // os dois ficam no mesmo lugar: o aviso de versão nova tem preferência
+    const b = document.createElement("div");
+    b.id = "ps-nova-versao"; b.className = "c-nova-versao"; b.setAttribute("role", "status");
+    const t = document.createElement("span");
+    t.textContent = "Saiu uma versão nova do sistema.";
+    const bt = document.createElement("button");
+    bt.type = "button"; bt.textContent = "Atualizar agora";
+    bt.addEventListener("click", () => location.reload());
+    b.append(t, bt);
+    document.body.appendChild(b);
+  }
+  ["pointerdown", "keydown"].forEach((ev) => document.addEventListener(ev, () => { mexeu = true; }, { capture: true, passive: true }));
+
+  $("erro-tentar").addEventListener("click", () => { carregarSistema(); });
+  $("erro-sair").addEventListener("click", () => { sair(); });
+
+  function injetar(html) {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = html;
+    // scripts vindos de innerHTML não rodam: anota a ordem para recriar depois
+    const velhos = Array.from(tpl.content.querySelectorAll("script"));
+    const casca = $("casca");
+    if (casca) casca.remove(); // some a casca; o <style> dela fica
+    injetado = true;
+    abriuEm = Date.now();
+    document.body.appendChild(tpl.content); // <style>, marcação e scripts (ainda parados), na ordem
+    for (const velho of velhos) {
+      const novo = document.createElement("script");
+      for (const a of Array.from(velho.attributes)) novo.setAttribute(a.name, a.value);
+      if (velho.hasAttribute("src")) novo.async = false; // externos também na ordem
+      novo.textContent = velho.textContent;
+      velho.replaceWith(novo); // roda aqui
+    }
+    corDaBarra();
+    setTimeout(mostrarConvite, 1500); // deixa o sistema aparecer primeiro
+  }
+
+  // ---------- tema claro/escuro (mesma chave do sistema) ----------
+  const SVG_SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  const SVG_LUA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  function temaEscuro() {
+    const t = document.documentElement.getAttribute("data-theme");
+    if (t === "dark" || t === "light") return t === "dark";
+    try { return matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) { return false; }
+  }
+  function desenharBotaoTema() {
+    const b = $("casca-tema");
+    if (!b) return; // o sistema já entrou e tem o botão dele
+    const escuro = temaEscuro();
+    b.innerHTML = escuro ? SVG_SOL : SVG_LUA;
+    b.setAttribute("aria-label", escuro ? "Mudar para tema claro" : "Mudar para tema escuro");
+    b.title = escuro ? "Tema claro" : "Tema escuro";
+  }
+  try {
+    const t = localStorage.getItem(CHAVE_TEMA);
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+  $("casca-tema").addEventListener("click", () => {
+    const novo = temaEscuro() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", novo);
+    try { localStorage.setItem(CHAVE_TEMA, novo); } catch (e) {}
+    desenharBotaoTema();
+  });
+  desenharBotaoTema();
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", desenharBotaoTema); } catch (e) {}
+
+  // ---------- app no celular (PWA) ----------
+  // cor da barra de cima do celular = fundo do tema (claro/escuro, também quando trocam pelo botão)
+  function corDaBarra() {
+    let c = "";
+    try { c = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(); } catch (e) {}
+    if (!c) { try { c = getComputedStyle(document.body).backgroundColor; } catch (e) {} }
+    if (!c) return;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", c));
+  }
+  try { new MutationObserver(corDaBarra).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); } catch (e) {}
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", corDaBarra); } catch (e) {}
+  corDaBarra();
+
+  // o service worker só existe para o celular oferecer "Instalar app" (não guarda cópia de nada: ver sw.js)
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+  }
+
+  // convite "Instale o Projetos Sync no celular": só no celular, só depois de entrar, só se ainda não instalou
+  const CHAVE_INSTALAR = "ps-instalar-fechado"; // quando tocou em "Agora não"/"Entendi" (pergunta de novo depois de 30 dias)
+  const ipadNovo = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1; // iPad novo se apresenta como Mac
+  const ehIos = /iPhone|iPad|iPod/i.test(navigator.userAgent) || ipadNovo;
+  const ehCelular = ehIos || /Android/i.test(navigator.userAgent);
+  let pedidoInstalar = null; // o evento do Chrome (Android) que abre a janela "Instalar app"
+  const SVG_COMPARTILHAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Compartilhar" role="img"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+
+  function jaInstalado() {
+    try { if (matchMedia("(display-mode: standalone)").matches) return true; } catch (e) {}
+    return navigator.standalone === true; // iPhone aberto pelo ícone
+  }
+  function fechouHaPouco() {
+    try { return Date.now() - (Number(localStorage.getItem(CHAVE_INSTALAR)) || 0) < 30 * 864e5; } catch (e) { return false; }
+  }
+  function marcarFechado() { try { localStorage.setItem(CHAVE_INSTALAR, String(Date.now())); } catch (e) {} }
+  function esconderConvite() { const b = $("ps-instalar"); if (b) b.remove(); }
+
+  function mostrarConvite() {
+    if (!injetado || !ehCelular || jaInstalado() || fechouHaPouco() || $("ps-instalar") || $("ps-nova-versao")) return;
+    if (!ehIos && !pedidoInstalar) return; // Android: só quando o Chrome avisa que dá para instalar
+    const b = document.createElement("div");
+    b.id = "ps-instalar"; b.className = "c-instalar"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Instalar o Projetos Sync");
+    const img = document.createElement("img");
+    img.src = "icone-app-180.png?v=1.22"; img.alt = ""; img.width = 44; img.height = 44;
+    const p = document.createElement("p");
+    const tit = document.createElement("strong");
+    tit.textContent = "Instale o Projetos Sync no celular";
+    const txt = document.createElement("span");
+    // texto fixo (sem nada vindo de fora): pode ir como HTML por causa do ícone
+    if (ehIos) txt.innerHTML = "Toque em <b>Compartilhar</b> " + SVG_COMPARTILHAR + " e depois em <b>Adicionar à Tela de Início</b>.";
+    else txt.textContent = "Fica com ícone na tela inicial e abre direto, sem o navegador.";
+    p.append(tit, txt);
+    const botoes = document.createElement("div");
+    botoes.className = "c-inst-botoes";
+    const nao = document.createElement("button");
+    nao.type = "button"; nao.className = "c-inst-nao"; nao.textContent = ehIos ? "Entendi" : "Agora não";
+    nao.addEventListener("click", () => { marcarFechado(); esconderConvite(); });
+    botoes.append(nao);
+    if (!ehIos) {
+      const sim = document.createElement("button");
+      sim.type = "button"; sim.className = "c-inst-sim"; sim.textContent = "Instalar";
+      sim.addEventListener("click", async () => {
+        const ev = pedidoInstalar;
+        pedidoInstalar = null; // o Chrome só deixa usar uma vez
+        esconderConvite();
+        if (!ev) return;
+        try {
+          ev.prompt();
+          const r = await ev.userChoice;
+          if (r && r.outcome === "dismissed") marcarFechado();
+        } catch (e) {}
+      });
+      botoes.append(sim);
+    }
+    b.append(img, p, botoes);
+    document.body.appendChild(b);
+  }
+  addEventListener("beforeinstallprompt", (ev) => {
+    ev.preventDefault(); // no lugar da faixa do Chrome, o convite acima (em português e só depois de entrar)
+    pedidoInstalar = ev;
+    mostrarConvite();
+  });
+  addEventListener("appinstalled", () => { pedidoInstalar = null; esconderConvite(); });
+
+  // ---------- começo ----------
+  let aviso = "";
+  try { aviso = sessionStorage.getItem(CHAVE_AVISO) || ""; sessionStorage.removeItem(CHAVE_AVISO); } catch (e) {}
+
+  if (!urlOk) {
+    if (apiUrl) {
+      $("config-atual").textContent = apiUrl;
+      $("config-errada").hidden = false;
+    }
+    mostrar("config");
+  } else if (sessao && !sessao.usuario.trocarSenha) {
+    carregarSistema();
+  } else {
+    limparSessao();
+    mostrarLogin(aviso);
+  }
+})();
+</script>
+</body>
+</html>
