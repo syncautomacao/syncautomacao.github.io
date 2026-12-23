@@ -7,7 +7,7 @@ const SEM_INTERNET = `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projetos Sync</title>
 <style>
-:root { --bg: #f2f4ef; --surface: #ffffff; --fg: #1b221c; --muted: #5b665c; --line: #d6ddd3; --accent: #2e6a39; --accent-fg: #ffffff; }
+:root { --bg: #f3f4f5; --surface: #ffffff; --fg: #1d1e20; --muted: #5c6066; --line: #d9dbdf; --accent: #27803d; --accent-fg: #ffffff; }
 @media (prefers-color-scheme: dark) { :root { --bg: #1d1e20; --surface: #292a2d; --fg: #ededee; --muted: #a8aaae; --line: #3d3f43; --accent: #5cc26e; --accent-fg: #0b1d0f; color-scheme: dark; } }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 16px; box-sizing: border-box;
   background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
