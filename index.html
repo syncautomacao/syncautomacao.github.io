@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icone-app-180.png?v=1.22">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f2f4ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111511" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1d1e20" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Projetos Sync">
@@ -48,20 +48,20 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111511; --surface: #1a201b; --fg: #e4e9e2; --muted: #98a399; --line: #2b342c;
-    --accent: #7dbf89; --accent-fg: #0d1a10; --warn: #e6b65c; --warn-bg: #3a2d12;
-    --ok: #7dbf89; --ok-bg: #1d3121; --idle-bg: #242b25; --danger: #f08a82; --sombra: rgba(0, 0, 0, .55);
-    --p0: #ff9a92; --p0-bg: #421b18; --p1: #f2a865; --p1-bg: #3b2714; --p2: #9fc0dd; --p2-bg: #1d2a37; --p3: #98a399; --p3-bg: #242b25;
+    --bg: #1d1e20; --surface: #292a2d; --fg: #ededee; --muted: #a8aaae; --line: #3d3f43;
+    --accent: #5cc26e; --accent-fg: #0b1d0f; --warn: #e6b65c; --warn-bg: #433616;
+    --ok: #5cc26e; --ok-bg: #213b27; --idle-bg: #36383c; --danger: #f08a82; --sombra: rgba(0, 0, 0, .55);
+    --p0: #ff9a92; --p0-bg: #4e2220; --p1: #f2a865; --p1-bg: #48311b; --p2: #a9c8e4; --p2-bg: #2a3b4d; --p3: #b0b2b6; --p3-bg: #383a3e;
     --e0: #6fb0e8; --e1: #f08d63; --e2: #b39ae6; --e3: #4fc9bb; --e4: #e3b94c; --e5: #e383b3; --e6: #8fd16a; --e7: #a3b3c4;
     --e8: #f26b6b; --e9: #8a8ff0; --e10: #c79a6b; --e11: #c8dc5a; --e12: #5fd4f0; --e13: #d77ae8; --e14: #3fbf86; --e15: #e8ece6;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111511; --surface: #1a201b; --fg: #e4e9e2; --muted: #98a399; --line: #2b342c;
-  --accent: #7dbf89; --accent-fg: #0d1a10; --warn: #e6b65c; --warn-bg: #3a2d12;
-  --ok: #7dbf89; --ok-bg: #1d3121; --idle-bg: #242b25; --danger: #f08a82; --sombra: rgba(0, 0, 0, .55);
-  --p0: #ff9a92; --p0-bg: #421b18; --p1: #f2a865; --p1-bg: #3b2714; --p2: #9fc0dd; --p2-bg: #1d2a37; --p3: #98a399; --p3-bg: #242b25;
+  --bg: #1d1e20; --surface: #292a2d; --fg: #ededee; --muted: #a8aaae; --line: #3d3f43;
+  --accent: #5cc26e; --accent-fg: #0b1d0f; --warn: #e6b65c; --warn-bg: #433616;
+  --ok: #5cc26e; --ok-bg: #213b27; --idle-bg: #36383c; --danger: #f08a82; --sombra: rgba(0, 0, 0, .55);
+  --p0: #ff9a92; --p0-bg: #4e2220; --p1: #f2a865; --p1-bg: #48311b; --p2: #a9c8e4; --p2-bg: #2a3b4d; --p3: #b0b2b6; --p3-bg: #383a3e;
   --e0: #6fb0e8; --e1: #f08d63; --e2: #b39ae6; --e3: #4fc9bb; --e4: #e3b94c; --e5: #e383b3; --e6: #8fd16a; --e7: #a3b3c4;
   --e8: #f26b6b; --e9: #8a8ff0; --e10: #c79a6b; --e11: #c8dc5a; --e12: #5fd4f0; --e13: #d77ae8; --e14: #3fbf86; --e15: #e8ece6;
   color-scheme: dark;
@@ -161,7 +161,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-body); f
 }
 @keyframes c-gira { to { transform: rotate(360deg); } }
 </style>
-<script src="config.js?v=2.1"></script>
+<script src="config.js?v=2.2"></script>
 <script>
 /* aplica o tema guardado antes de desenhar, para não piscar */
 try { var t = localStorage.getItem("projetos-tema"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -239,7 +239,7 @@ try { var t = localStorage.getItem("projetos-tema"); if (t === "dark" || t === "
         </div>
       </section>
     </main>
-    <p class="c-versao">Projetos Sync · versão 2.1 · 19/11/2026</p>
+    <p class="c-versao">Projetos Sync · versão 2.2 · 23/12/2026</p>
   </div>
 </div>
 
